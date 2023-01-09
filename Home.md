@@ -1,0 +1,1 @@
+This is a wiki. Wow I know. There's a page on configs, and some errors you might come accross and what to do if one of them looks a bit strange
