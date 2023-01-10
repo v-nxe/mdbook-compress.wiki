@@ -25,9 +25,8 @@ page.landscape = false
 # Line and margin spacing. Both measured in millimeters (f64 internally)
 page.spacing.line = 1.5
 page.spacing.margin = [20.0, 20.0]
-# Use Node.js to try and highlight code (true)
-# or leave it unhighlighted (false)
-highlight = true
+# See below
+highlight = "all"
 ```
 
 ## Custom page size
@@ -39,3 +38,15 @@ page.size = { x = 200, y = 900 }
 ```
 
 The dimensions for width (x) and height (y) are both given in millimeters and can be integers or floats
+
+## Highlighting
+
+Code highlighting with highlight.js (what mdbook uses for the HTML) is pretty slow because it requires calling a node command. To fix this, this project uses syntect to do any highlighting. However, if you specify a custom highlight.js script in the _themes_ directory of your book, the code will use that.
+
+You can change this though. The `highlight` value of the config can be one of:
+- `"all"` (default)\
+  Use highlight.js file when given otherwise use syntect 
+- `"no-node"`\
+  Always use syntect even if a highlight.js file is given
+- `"none"`\
+  Don't do any highlighting
